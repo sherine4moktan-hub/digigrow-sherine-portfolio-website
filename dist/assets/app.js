@@ -1,4 +1,39 @@
 (() => {
+  // GA4 is loaded once from the shared site script, so every current and future
+  // HTML route receives the same measurement configuration without duplicate tags.
+  const GA4_MEASUREMENT_ID = "G-S6DQJJKDBD";
+  const GA4_SCRIPT_ID = "digigrow-ga4-script";
+  const ga4PageView = (path = `${location.pathname}${location.search}${location.hash}`) => {
+    if (typeof window.gtag === "function") window.gtag("event", "page_view", { page_path: path, page_location: location.href, page_title: document.title });
+  };
+  if (!document.getElementById(GA4_SCRIPT_ID)) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function gtag() { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("consent", "default", {
+      analytics_storage: "granted",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+      wait_for_update: 500
+    });
+    window.gtag("config", GA4_MEASUREMENT_ID, {
+      send_page_view: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
+    const gaScript = document.createElement("script");
+    gaScript.id = GA4_SCRIPT_ID;
+    gaScript.async = true;
+    gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${GA4_MEASUREMENT_ID}`;
+    document.head.appendChild(gaScript);
+    const originalPushState = history.pushState;
+    const originalReplaceState = history.replaceState;
+    history.pushState = function (...args) { originalPushState.apply(this, args); ga4PageView(); };
+    history.replaceState = function (...args) { originalReplaceState.apply(this, args); ga4PageView(); };
+    window.addEventListener("popstate", () => ga4PageView());
+  }
+
   const data = window.DIGIGROW;
   const page = document.body.dataset.page || "home";
   const bookingHref = data.bookingUrl || "/contact#consultation-form";
