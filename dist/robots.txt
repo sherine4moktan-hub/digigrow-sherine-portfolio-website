@@ -1,4 +1,18 @@
+# DigiGrow Sherine crawler policy
+# Public pages, blog articles, stylesheets, scripts and images remain crawlable.
 User-agent: *
 Allow: /
 
+# These paths are reserved for administrative or internal tooling if added later.
+# They are not used by the public website and should not appear in search results.
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /api/
+Disallow: /internal/
+
+# Googlebot follows the same public-site policy as other legitimate crawlers.
+User-agent: Googlebot
+Allow: /
+
+# The sitemap lists the canonical public pages and articles.
 Sitemap: https://digigrowsherine.com/sitemap.xml
