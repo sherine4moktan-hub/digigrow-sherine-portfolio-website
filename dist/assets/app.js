@@ -1,4 +1,48 @@
 (() => {
+  const META_PIXEL_ID = "2001438193868052";
+  const META_PIXEL_SCRIPT_ID = "digigrow-meta-pixel-script";
+  const MARKETING_CONSENT_KEY = "digigrow-marketing-consent";
+  const currentRoute = () => `${location.pathname}${location.search}`;
+  let marketingConsent = false;
+  let lastMetaPageView = "";
+  try { marketingConsent = localStorage.getItem(MARKETING_CONSENT_KEY) === "granted"; } catch { /* Consent stays opt-in when storage is unavailable. */ }
+
+  const metaPixelPageView = () => {
+    const route = currentRoute();
+    if (!marketingConsent || typeof window.fbq !== "function" || route === lastMetaPageView) return;
+    lastMetaPageView = route;
+    window.fbq("track", "PageView");
+  };
+
+  const loadMetaPixel = () => {
+    if (!marketingConsent) return;
+    if (typeof window.fbq !== "function") {
+      const n = window.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!window._fbq) window._fbq = n;
+      n.push = n;
+      n.loaded = true;
+      n.version = "2.0";
+      n.queue = [];
+    }
+    if (!window.__digigrowMetaPixelInitialized) {
+      if (!document.getElementById(META_PIXEL_SCRIPT_ID)) {
+        const script = document.createElement("script");
+        script.id = META_PIXEL_SCRIPT_ID;
+        script.async = true;
+        script.src = "https://connect.facebook.net/en_US/fbevents.js";
+        document.head.appendChild(script);
+      }
+      window.fbq("consent", "grant");
+      window.fbq("init", META_PIXEL_ID);
+      window.__digigrowMetaPixelInitialized = true;
+      lastMetaPageView = currentRoute();
+      window.fbq("track", "PageView");
+    } else {
+      window.fbq("consent", "grant");
+      metaPixelPageView();
+    }
+  };
+
   // GA4 is loaded once from the shared site script, so every current and future
   // HTML route receives the same measurement configuration without duplicate tags.
   const GA4_MEASUREMENT_ID = "G-S6DQJJKDBD";
@@ -29,10 +73,12 @@
     document.head.appendChild(gaScript);
     const originalPushState = history.pushState;
     const originalReplaceState = history.replaceState;
-    history.pushState = function (...args) { originalPushState.apply(this, args); ga4PageView(); };
-    history.replaceState = function (...args) { originalReplaceState.apply(this, args); ga4PageView(); };
-    window.addEventListener("popstate", () => ga4PageView());
+    history.pushState = function (...args) { originalPushState.apply(this, args); ga4PageView(); metaPixelPageView(); };
+    history.replaceState = function (...args) { originalReplaceState.apply(this, args); ga4PageView(); metaPixelPageView(); };
+    window.addEventListener("popstate", () => { ga4PageView(); metaPixelPageView(); });
   }
+
+  if (marketingConsent) loadMetaPixel();
 
   const data = window.DIGIGROW;
   const page = document.body.dataset.page || "home";
@@ -132,8 +178,23 @@
         <div><h2>Services</h2><ul>${data.services.slice(0, 4).map((service) => `<li><a href="/services#${service.id}">${service.title}</a></li>`).join("")}</ul></div>
         <div class="footer-action"><span class="eyebrow eyebrow-light">Ready to grow?</span><h2>Let’s talk about your business.</h2><a class="text-link text-link-light" href="${bookingHref}">Book a Free Consultation Call ${icon("arrow", 18)}</a></div>
       </div>
-      <div class="container footer-base"><p>© ${year} Digigrow Sherine. All rights reserved.</p><p>AI Marketing Expert · Digital Marketing for Small Businesses</p></div>`;
+      <div class="container footer-base"><p>© ${year} Digigrow Sherine. All rights reserved.</p><p>AI Marketing Expert · Digital Marketing for Small Businesses</p><button class="privacy-settings-link" type="button" data-open-privacy>Privacy preferences</button></div>`;
   }
+
+  const privacyPanel = document.createElement("aside");
+  privacyPanel.className = "privacy-panel";
+  privacyPanel.setAttribute("aria-label", "Privacy preferences");
+  privacyPanel.hidden = marketingConsent;
+  privacyPanel.innerHTML = `<div class="privacy-panel-copy"><strong>Choose your privacy preferences</strong><p>Optional marketing cookies help measure and improve our advertising. The Meta Pixel stays off unless you allow them. You can change your choice anytime in the footer.</p></div><div class="privacy-panel-actions"><button class="privacy-choice privacy-choice-secondary" type="button" data-consent-choice="denied">Reject optional</button><button class="privacy-choice privacy-choice-primary" type="button" data-consent-choice="granted">Allow marketing cookies</button></div>`;
+  document.body.appendChild(privacyPanel);
+  document.querySelector("[data-open-privacy]")?.addEventListener("click", () => { privacyPanel.hidden = false; privacyPanel.querySelector("[data-consent-choice]").focus(); });
+  privacyPanel.querySelectorAll("[data-consent-choice]").forEach((button) => button.addEventListener("click", () => {
+    marketingConsent = button.dataset.consentChoice === "granted";
+    try { localStorage.setItem(MARKETING_CONSENT_KEY, marketingConsent ? "granted" : "denied"); } catch { /* Keep the choice for this visit if storage is unavailable. */ }
+    if (marketingConsent) { if (window.__digigrowMetaPixelInitialized) lastMetaPageView = ""; loadMetaPixel(); }
+    else if (typeof window.fbq === "function" && window.__digigrowMetaPixelInitialized) window.fbq("consent", "revoke");
+    privacyPanel.hidden = true;
+  }));
 
   document.querySelectorAll(".faq-item").forEach((item) => {
     const button = item.querySelector(".faq-question");
