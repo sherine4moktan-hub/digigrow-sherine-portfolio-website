@@ -185,7 +185,7 @@
   privacyPanel.className = "privacy-panel";
   privacyPanel.setAttribute("aria-label", "Privacy preferences");
   privacyPanel.hidden = marketingConsent;
-  privacyPanel.innerHTML = `<div class="privacy-panel-copy"><strong>Choose your privacy preferences</strong><p>Optional marketing cookies help measure and improve our advertising. The Meta Pixel stays off unless you allow them. You can change your choice anytime in the footer.</p></div><div class="privacy-panel-actions"><button class="privacy-choice privacy-choice-secondary" type="button" data-consent-choice="denied">Reject optional</button><button class="privacy-choice privacy-choice-primary" type="button" data-consent-choice="granted">Allow marketing cookies</button></div>`;
+  privacyPanel.innerHTML = `<div class="privacy-panel-copy"><strong>Privacy choices</strong><p>Optional Meta marketing cookies help measure ads. Choose allow or reject; you can change this later in the footer.</p></div><div class="privacy-panel-actions"><button class="privacy-choice privacy-choice-secondary" type="button" data-consent-choice="denied">Reject optional</button><button class="privacy-choice privacy-choice-primary" type="button" data-consent-choice="granted">Allow marketing cookies</button></div>`;
   document.body.appendChild(privacyPanel);
   document.querySelector("[data-open-privacy]")?.addEventListener("click", () => { privacyPanel.hidden = false; privacyPanel.querySelector("[data-consent-choice]").focus(); });
   privacyPanel.querySelectorAll("[data-consent-choice]").forEach((button) => button.addEventListener("click", () => {
