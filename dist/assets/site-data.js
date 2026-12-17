@@ -79,6 +79,14 @@ window.DIGIGROW = {
       excerpt: "Make your website clearer, more persuasive, and easier for the right prospects to act on.",
       readingTime: "6 min read",
       draft: true
+    },
+    {
+      slug: "ai-powered-digital-marketing-services-nepal",
+      category: "AI Marketing",
+      title: "Is Your Business Falling Behind? A Practical Guide to AI-Powered Digital Marketing Services in Nepal",
+      excerpt: "A practical guide to using AI for SEO, social content, advertising, lead follow-up, and smarter marketing decisions in Nepal.",
+      readingTime: "10 min read",
+      draft: false
     }
   ]
 };

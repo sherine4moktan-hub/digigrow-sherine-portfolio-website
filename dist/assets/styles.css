@@ -341,6 +341,19 @@ body[data-page="blog"] .page-hero .consult-list li { padding: 9px 0; font-size: 
 .article-body p, .article-body li { color: #344b50; font-size: 1.02rem; }
 .article-body li + li { margin-top: 10px; }
 .article-body ul, .article-body ol { padding-left: 23px; }
+.article-faq { margin-top: 52px; }
+.article-faq > h2 { margin-top: 0; }
+.article-faq .faq-list { border-top-color: #dce7e3; }
+.article-faq .faq-item { border-bottom-color: #dce7e3; }
+.article-faq .faq-item h3 { margin: 0; }
+.article-faq .faq-question { grid-template-columns: 1fr 24px; gap: 18px; padding: 19px 2px; color: #0f3035; }
+.article-faq .faq-question span:first-child { font-family: var(--sans); font-size: 1rem; font-weight: 650; }
+.faq-chevron { width: 10px; height: 10px; margin: 0 5px 5px 0; border-right: 1.7px solid #0f3035; border-bottom: 1.7px solid #0f3035; transform: rotate(45deg); transition: transform .24s ease, margin .24s ease; }
+.faq-question[aria-expanded="true"] .faq-chevron { margin-bottom: -5px; transform: rotate(225deg); }
+.article-faq .faq-answer { overflow: hidden; max-width: none; padding: 0 38px 18px 2px; animation: faq-open .24s ease both; }
+.article-faq .faq-answer p { margin: 0; font-size: .98rem; }
+@keyframes faq-open { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .faq-chevron { transition: none; } .article-faq .faq-answer { animation: none; } }
 .article-callout { margin: 40px 0; padding: 28px; background: var(--mint); border-left: 4px solid var(--teal); border-radius: 0 var(--radius-small) var(--radius-small) 0; }
 .article-callout strong { display: block; margin-bottom: 7px; }
 .article-callout p { margin: 0; }

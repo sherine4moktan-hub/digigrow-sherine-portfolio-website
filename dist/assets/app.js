@@ -201,14 +201,18 @@
     const answer = item.querySelector(".faq-answer");
     button.addEventListener("click", () => {
       const expanded = button.getAttribute("aria-expanded") === "true";
-      document.querySelectorAll(".faq-question[aria-expanded='true']").forEach((openButton) => {
+      const accordion = button.closest("[data-accordion-single]") || document;
+      accordion.querySelectorAll(".faq-question[aria-expanded='true']").forEach((openButton) => {
         if (openButton !== button) {
           openButton.setAttribute("aria-expanded", "false");
-          openButton.closest(".faq-item").querySelector(".faq-answer").hidden = true;
+          const openAnswer = openButton.closest(".faq-item").querySelector(".faq-answer");
+          openAnswer.hidden = true;
+          openAnswer.classList.remove("is-open");
         }
       });
       button.setAttribute("aria-expanded", String(!expanded));
       answer.hidden = expanded;
+      answer.classList.toggle("is-open", !expanded);
     });
   });
 
@@ -232,6 +236,7 @@
       "how-ai-can-help-small-business-marketing": "/assets/blog-ai-marketing-nepali-v2.jpg",
       "build-a-digital-marketing-plan": "/assets/blog-marketing-plan-nepali-v2.jpg",
       "turn-website-visitors-into-qualified-leads": "/assets/blog-qualified-leads-nepali-v2.jpg"
+      "ai-powered-digital-marketing-services-nepal": "/assets/blog-ai-marketing-nepali-v2.jpg"
     };
     const search = document.querySelector("[data-blog-search]");
     const filters = [...document.querySelectorAll("[data-category]")];
@@ -242,7 +247,7 @@
       const matches = data.posts.filter((post) => (category === "All" || post.category === category) && `${post.title} ${post.excerpt} ${post.category}`.toLowerCase().includes(query));
       blogGrid.innerHTML = matches.map((post, index) => `
         <article class="blog-card" style="--card-index:${index}">
-          <a class="blog-card-art" href="/blog/${post.slug}" aria-label="Read ${post.title}"><img src="${postImages[post.slug]}" alt="" loading="lazy"><span class="blog-card-number">${String(index + 1).padStart(2, "0")}</span></a>
+          <a class="blog-card-art" href="/blog/${post.slug}" aria-label="Read ${post.title}"><img src="${postImages[post.slug] || '/assets/blog-ai-marketing-nepali-v2.jpg'}" alt="" loading="lazy"><span class="blog-card-number">${String(index + 1).padStart(2, "0")}</span></a>
           <div class="blog-card-content"><div class="blog-meta"><span>${post.category}</span><span>${post.readingTime}</span></div>
           <h2><a href="/blog/${post.slug}">${post.title}</a></h2><p>${post.excerpt}</p>
           <a class="text-link" href="/blog/${post.slug}">Read article ${icon("arrow", 17)}</a></div>

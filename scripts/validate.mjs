@@ -9,6 +9,7 @@ const required = [
   "blog/how-ai-can-help-small-business-marketing/index.html",
   "blog/build-a-digital-marketing-plan/index.html",
   "blog/turn-website-visitors-into-qualified-leads/index.html",
+  "blog/ai-powered-digital-marketing-services-nepal/index.html",
   "assets/styles.css", "assets/app.js", "assets/site-data.js", "robots.txt", "sitemap.xml"
 ];
 const errors = [];
