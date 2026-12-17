@@ -1,4 +1,17 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "services\\.digigrowsherine\\.com"
+        }
+      ],
+      "destination": "https://digigrowsherine.com/$1",
+      "permanent": true
+    }
+  ]
 }
