@@ -235,7 +235,7 @@
     const postImages = {
       "how-ai-can-help-small-business-marketing": "/assets/blog-ai-marketing-nepali-v2.jpg",
       "build-a-digital-marketing-plan": "/assets/blog-marketing-plan-nepali-v2.jpg",
-      "turn-website-visitors-into-qualified-leads": "/assets/blog-qualified-leads-nepali-v2.jpg"
+      "turn-website-visitors-into-qualified-leads": "/assets/blog-qualified-leads-nepali-v2.jpg",
       "ai-powered-digital-marketing-services-nepal": "/assets/blog-ai-marketing-nepali-v2.jpg"
     };
     const search = document.querySelector("[data-blog-search]");
