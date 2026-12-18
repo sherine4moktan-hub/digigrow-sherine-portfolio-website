@@ -341,6 +341,9 @@ body[data-page="blog"] .page-hero .consult-list li { padding: 9px 0; font-size: 
 .article-body p, .article-body li { color: #344b50; font-size: 1.02rem; }
 .article-body li + li { margin-top: 10px; }
 .article-body ul, .article-body ol { padding-left: 23px; }
+.article-image { margin: 34px 0; }
+.article-image img { display: block; width: 100%; max-height: 430px; object-fit: cover; border-radius: var(--radius); }
+.article-image figcaption { margin-top: 10px; color: #607579; font-size: .82rem; line-height: 1.5; }
 .article-faq { margin-top: 52px; }
 .article-faq > h2 { margin-top: 0; }
 .article-faq .faq-list { border-top-color: #dce7e3; }
