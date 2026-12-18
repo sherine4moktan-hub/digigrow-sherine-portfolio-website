@@ -50,7 +50,8 @@
   const ga4PageView = (path = `${location.pathname}${location.search}${location.hash}`) => {
     if (typeof window.gtag === "function") window.gtag("event", "page_view", { page_path: path, page_location: location.href, page_title: document.title });
   };
-  if (!document.getElementById(GA4_SCRIPT_ID)) {
+  const loadGA4 = () => {
+    if (document.getElementById(GA4_SCRIPT_ID)) return;
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function gtag() { window.dataLayer.push(arguments); };
     window.gtag("js", new Date());
@@ -76,7 +77,13 @@
     history.pushState = function (...args) { originalPushState.apply(this, args); ga4PageView(); metaPixelPageView(); };
     history.replaceState = function (...args) { originalReplaceState.apply(this, args); ga4PageView(); metaPixelPageView(); };
     window.addEventListener("popstate", () => { ga4PageView(); metaPixelPageView(); });
-  }
+  };
+  const scheduleGA4 = () => {
+    const start = () => ("requestIdleCallback" in window ? window.requestIdleCallback(loadGA4, { timeout: 2000 }) : window.setTimeout(loadGA4, 800));
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+  };
+  scheduleGA4();
 
   if (marketingConsent) loadMetaPixel();
 
@@ -106,7 +113,7 @@
     header.innerHTML = `
       <div class="nav-shell container">
         <a class="brand-logo-link" href="/" aria-label="Digigrow Sherine, home">
-          <img class="brand-logo" src="/assets/digigrow-sherine-master.svg" width="2014" height="781" alt="DigiGrow Sherine">
+          <img class="brand-logo" src="/assets/digigrow-sherine-master.svg" width="2014" height="781" alt="DigiGrow Sherine" decoding="async">
         </a>
         <nav class="desktop-nav" aria-label="Primary navigation">
           ${nav.map(([id, href, label]) => `<a href="${href}"${id === page || (page === "article" && id === "blog") ? ' aria-current="page"' : ""}>${label}</a>`).join("")}
@@ -170,7 +177,7 @@
     footer.innerHTML = `
       <div class="container footer-grid">
         <div class="footer-brand">
-          <a class="brand-logo-link footer-logo-link" href="/" aria-label="DigiGrow Sherine, home"><img class="brand-logo footer-logo" src="/assets/digigrow-sherine-master.svg" width="2014" height="781" alt="DigiGrow Sherine"></a>
+          <a class="brand-logo-link footer-logo-link" href="/" aria-label="DigiGrow Sherine, home"><img class="brand-logo footer-logo" src="/assets/digigrow-sherine-master.svg" width="2014" height="781" alt="DigiGrow Sherine" decoding="async" loading="lazy"></a>
           <p><strong>Sherine Moktan</strong><br>AI Marketing Expert</p>
           <p>Helping small and medium businesses grow online with AI-Powered Digital Marketing.</p>
         </div>
@@ -247,7 +254,7 @@
       const matches = data.posts.filter((post) => (category === "All" || post.category === category) && `${post.title} ${post.excerpt} ${post.category}`.toLowerCase().includes(query));
       blogGrid.innerHTML = matches.map((post, index) => `
         <article class="blog-card" style="--card-index:${index}">
-          <a class="blog-card-art" href="/blog/${post.slug}" aria-label="Read ${post.title}"><img src="${postImages[post.slug] || '/assets/blog-ai-marketing-nepali-v2.jpg'}" alt="" loading="lazy"><span class="blog-card-number">${String(index + 1).padStart(2, "0")}</span></a>
+          <a class="blog-card-art" href="/blog/${post.slug}" aria-label="Read ${post.title}"><img src="${postImages[post.slug] || '/assets/blog-ai-marketing-nepali-v2.jpg'}" alt="${post.title} article image" width="1200" height="675" loading="lazy" decoding="async"><span class="blog-card-number">${String(index + 1).padStart(2, "0")}</span></a>
           <div class="blog-card-content"><div class="blog-meta"><span>${post.category}</span><span>${post.readingTime}</span></div>
           <h2><a href="/blog/${post.slug}">${post.title}</a></h2><p>${post.excerpt}</p>
           <a class="text-link" href="/blog/${post.slug}">Read article ${icon("arrow", 17)}</a></div>
